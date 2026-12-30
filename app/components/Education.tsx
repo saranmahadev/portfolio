@@ -128,20 +128,6 @@ export default function Education() {
 
                             {/* Gradient Overlay */}
                             <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/20 to-transparent"></div>
-
-                            {/* Content Overlay */}
-                            <div className="absolute bottom-0 left-0 p-8 w-full z-20">
-                                <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.25em] text-[var(--primary)]">
-                                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--primary)]"></span>
-                                    CAMPUS LOG
-                                </div>
-                                <h3 className="text-xl md:text-2xl font-bold text-[var(--foreground)] mb-4 leading-tight">
-                                    Founded GCES Coderz Club — mentored 150+ engineers.
-                                </h3>
-                                <p className="font-mono text-[11px] tracking-[0.2em] text-[var(--text-muted)]">
-                                    DEPT REPRESENTATIVE ×4 YRS · SYMPOSIUM TECH LEAD
-                                </p>
-                            </div>
                         </div>
 
                         {/* Decorative background element behind photo */}
