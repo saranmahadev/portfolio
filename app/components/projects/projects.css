@@ -252,3 +252,23 @@ section.pj[id]{scroll-margin-top:0}
 .pj .eyebrow{font-family:var(--font-mono),monospace;font-size:13px;letter-spacing:.3em;color:#D97835}
 .pj .sub{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.2em;color:#B9A792}
 @media(max-width:760px){.pj .sub{display:none}}
+
+/* Back of the card: details, highlights and tech scroll; the GitHub button stays put. */
+.pj .back .scroll{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.pj .back .scroll>*{flex:none}
+.pj .points{display:flex;flex-direction:column;gap:3px}
+.pj .point{position:relative;padding-left:16px;font-size:12.5px;line-height:1.4;color:#DCCBB7}
+.pj .point:before{content:"";position:absolute;left:1px;top:.45em;width:6px;height:6px;background:var(--c);rotate:45deg}
+.pj .card input:checked+.flip .point{animation:pj-word .4s both}
+.pj .back .name{min-height:0}
+.pj .back .meta{min-height:14px}
+@media(max-width:760px){.pj .point{font-size:14px;line-height:1.5}.pj .back .scroll{gap:12px}.pj .points{gap:6px}}
+@media(max-width:760px) and (max-height:620px){.pj .point{font-size:12px;line-height:1.35}.pj .back .scroll{gap:7px}.pj .points{gap:3px}}
+/* Tighter on wide screens so most backs fit without scrolling. */
+@media(min-width:761px){.pj .back .body{gap:6px;padding:12px 18px}.pj .back .scroll{gap:7px}.pj .back .p2{font-size:12.5px;line-height:1.42}.pj .points{gap:1px}.pj .point{font-size:12px;line-height:1.35}.pj .back .chip{padding:3px 9px;font-size:10.5px}.pj .back .gh{height:34px}.pj .back .name{font-size:19px}}
+/* A soft edge shows there is more to scroll. */
+.pj .back .scroll{padding-bottom:10px;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);overscroll-behavior:contain}
+/* Keep the text clear of the small preview in the corner. */
+@media(min-width:761px) and (min-height:761px){.pj .back .name{min-height:38px}.pj .mini{width:104px;height:60px}.pj .mini .scale{scale:.28}.pj .back .how,.pj .back .name{max-width:calc(100% - 112px)}}
+@media(max-width:760px){.pj .back .p2{font-size:13.5px;line-height:1.5}.pj .point{font-size:13px;line-height:1.4}.pj .back .scroll{gap:10px}.pj .points{gap:4px}.pj .back .name{min-height:34px}}
+@media(max-width:760px) and (max-height:620px){.pj .back .p2{font-size:12px;line-height:1.4}.pj .point{font-size:12px;line-height:1.35}.pj .back .scroll{gap:7px}.pj .points{gap:3px}.pj .back .name{min-height:0}}

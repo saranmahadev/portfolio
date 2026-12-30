@@ -52,14 +52,20 @@ function Card({ project: p, number, year, color }: { project: Project; number: n
                 <span className="body">
                   <span className="meta"><span className="how">&gt; HOW IT WORKS</span></span>
                   <span className="name shine">{p.name}</span>
-                  <span className="p2">
-                    {p.details.split(" ").map((word, i) => (
-                      <span key={i}><span className="w" style={{ animationDelay: `${(0.25 + i * 0.018).toFixed(2)}s` }}>{word}</span>{" "}</span>
-                    ))}
-                  </span>
-                  <span className="tl">TECHNOLOGIES</span>
-                  <span className="chips">
-                    {p.tech.map((t, i) => <span key={t} className="chip" style={{ animationDelay: `${(i * 0.09).toFixed(2)}s` }}>{t}</span>)}
+                  <span className="scroll">
+                    <span className="p2">
+                      {p.details.split(" ").map((word, i) => (
+                        <span key={i}><span className="w" style={{ animationDelay: `${(0.25 + i * 0.018).toFixed(2)}s` }}>{word}</span>{" "}</span>
+                      ))}
+                    </span>
+                    <span className="points" role="list">
+                      {p.highlights.map((point, i) => (
+                        <span key={point} role="listitem" className="point" style={{ animationDelay: `${(0.6 + i * 0.12).toFixed(2)}s` }}>{point}</span>
+                      ))}
+                    </span>
+                    <span className="chips">
+                      {p.tech.map((t, i) => <span key={t} className="chip" style={{ animationDelay: `${(1 + i * 0.09).toFixed(2)}s` }}>{t}</span>)}
+                    </span>
                   </span>
                   {!p.repo ? (
                     <span className="gh off">Private repository</span>
@@ -98,7 +104,7 @@ export default function Projects() {
         <div>
           <p className="eyebrow">{"// PROJECTS"}</p>
           <h2 className="title">PROJECT <span>JOURNEY</span></h2>
-          <p className="sub">{total} PROJECTS · NEWEST FIRST · BACK TO THE MUSIC PLAYER</p>
+          <p className="sub">{total} PROJECTS</p>
         </div>
         <nav className="yrs" aria-label="Project years">
           {years.map((y) => (
