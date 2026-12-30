@@ -46,6 +46,7 @@ export default function FloatingNav() {
         { name: "About", link: "#about" },
         { name: "Skills", link: "#skills" },
         { name: "Work", link: "#work" },
+        { name: "Projects", link: "#projects" },
         { name: "Education", link: "#education" },
         { name: "Contact", link: "#contact" },
     ];
